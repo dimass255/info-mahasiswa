@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="InfoMahasiswa — Platform pusat informasi lomba, seminar, magang, dan beasiswa untuk mahasiswa Indonesia."
+    />
+    <title>InfoMahasiswa : Pusat Informasi Mahasiswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+
+  <body class="bg-gray-50">
+    <header
+      id="site-header"
+      class="fixed top-0 w-full bg-white shadow transition-shadow z-50"
+      role="banner"
+    >
+      <nav
+        class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center"
+      >
+        <a href="#beranda" class="text-2xl font-bold text-blue-600">
+          Info<span class="text-blue-800">Mahasiswa</span>
+        </a>
+
+        <ul class="hidden md:flex gap-8 text-gray-800">
+          <li>
+            <a href="#beranda" class="hover:text-blue-600 transition"
+              >Beranda</a
+            >
+          </li>
+          <li>
+            <a href="#kategori" class="hover:text-blue-600 transition"
+              >Kategori</a
+            >
+          </li>
+          <li>
+            <a href="#testimoni" class="hover:text-blue-600 transition"
+              >Testimoni</a
+            >
+          </li>
+          <li>
+            <a href="#daftar" class="hover:text-blue-600 transition">Kontak</a>
+          </li>
+        </ul>
+
+        <button
+          id="hamburger"
+          class="md:hidden flex flex-col gap-1 active:scale-95 transition-transform duration-200"
+          aria-label="Menu"
+        >
+          <span id="hl1" class="w-6 h-0.5 bg-black transition"></span>
+          <span id="hl2" class="w-6 h-0.5 bg-black transition"></span>
+          <span id="hl3" class="w-6 h-0.5 bg-black transition"></span>
+        </button>
+
+        <a
+          href="#daftar"
+          class="hidden md:inline px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 active:bg-blue-800 active:scale-95 font-semibold transition-all duration-200"
+        >
+          Daftar Gratis
+        </a>
+      </nav>
+
+      <nav id="mobile-menu" class="hidden md:hidden bg-white border-t">
+        <ul class="flex flex-col gap-4 p-4 text-gray-800">
+          <li><a href="#beranda" onclick="closeMenu()">Beranda</a></li>
+          <li><a href="#kategori" onclick="closeMenu()">Kategori</a></li>
+          <li><a href="#testimoni" onclick="closeMenu()">Testimoni</a></li>
+          <li><a href="#daftar" onclick="closeMenu()">Kontak</a></li>
+          <li>
+            <a
+              href="#daftar"
+              class="block px-4 py-2 bg-blue-600 text-white rounded text-center font-semibold hover:bg-blue-700 active:bg-blue-800 active:scale-95 transition-all duration-200"
+              onclick="closeMenu()"
+              >Daftar Gratis</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="mt-20">
+      <section
+        id="beranda"
+        class="py-20 px-4 text-center bg-gradient-to-r from-blue-50 to-blue-100"
+      >
+        <div class="max-w-4xl mx-auto">
+          <h1 class="text-5xl md:text-6xl font-bold mb-4 leading-tight">
+            Pusat Informasi
+            <span class="text-blue-600">Mahasiswa Indonesia</span>
+          </h1>
+          <p class="text-lg text-gray-700 mb-8">
+            Informasi lomba, seminar, magang, dan beasiswa dalam satu platform.
+            Temukan peluang terbaik tepat waktu — gratis untuk semua mahasiswa.
+          </p>
+          <div class="flex gap-4 justify-center flex-wrap mb-12">
+            <a
+              href="#kategori"
+              class="px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition"
+            >
+              Jelajahi Informasi
+            </a>
+            <a
+              href="#kategori"
+              class="px-8 py-3 border-2 border-blue-600 text-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition"
+            >
+              Pelajari Lebih Lanjut
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div>
+              <p class="text-3xl font-bold text-blue-600">5,200+</p>
+              <p class="text-gray-600 text-sm">Mahasiswa Aktif</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-blue-600">800+</p>
+              <p class="text-gray-600 text-sm">Info per Minggu</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-blue-600">4</p>
+              <p class="text-gray-600 text-sm">Kategori</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-blue-600">100%</p>
+              <p class="text-gray-600 text-sm">Gratis</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kategori" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+            <p class="text-blue-600 font-semibold mb-2">Kategori Informasi</p>
+            <h2 class="text-4xl font-bold mb-4">Peluang Menanti Kamu</h2>
+            <p class="text-gray-600">
+              Semua informasi diperbarui secara berkala. Gunakan filter untuk
+              menyaring tampilan.
+            </p>
+          </div>
+
+          <div
+            id="filter-bar"
+            class="flex gap-3 justify-center flex-wrap mb-12"
+          >
+            <button
+              class="filter-pill active px-6 py-2 rounded-full border-2 border-blue-600 bg-blue-600 text-white font-semibold transition-all duration-200 active:scale-95 cursor-pointer"
+              data-filter="semua"
+              onclick="filterCards(this, 'semua')"
+            >
+              Semua
+            </button>
+            <button
+              class="filter-pill px-6 py-2 rounded-full border-2 border-gray-300 text-gray-800 font-semibold hover:border-blue-600 transition-all duration-200 active:scale-95 cursor-pointer"
+              data-filter="lomba"
+              onclick="filterCards(this, 'lomba')"
+            >
+              Lomba
+            </button>
+            <button
+              class="filter-pill px-6 py-2 rounded-full border-2 border-gray-300 text-gray-800 font-semibold hover:border-blue-600 transition-all duration-200 active:scale-95 cursor-pointer"
+              data-filter="seminar"
+              onclick="filterCards(this, 'seminar')"
+            >
+              Seminar
+            </button>
+            <button
+              class="filter-pill px-6 py-2 rounded-full border-2 border-gray-300 text-gray-800 font-semibold hover:border-blue-600 transition-all duration-200 active:scale-95 cursor-pointer"
+              data-filter="magang"
+              onclick="filterCards(this, 'magang')"
+            >
+              Magang
+            </button>
+            <button
+              class="filter-pill px-6 py-2 rounded-full border-2 border-gray-300 text-gray-800 font-semibold hover:border-blue-600 transition-all duration-200 active:scale-95 cursor-pointer"
+              data-filter="beasiswa"
+              onclick="filterCards(this, 'beasiswa')"
+            >
+              Beasiswa
+            </button>
+          </div>
+
+          <div
+            id="cards-grid"
+            class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8"
+          >
+            <article
+              class="info-card bg-white rounded-lg shadow hover:shadow-lg transition p-6 border-l-4 border-blue-500"
+              data-category="lomba"
+            >
+              <div class="flex justify-between items-start mb-3">
+                <span
+                  class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold"
+                  >Lomba</span
+                >
+                <span
+                  class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-semibold"
+                  >12 hari</span
+                >
+              </div>
+              <h3 class="text-xl font-bold mb-2">
+                Hackathon GEMASTIK XVIII 2026
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Kompetisi TIK terbesar nasional dengan fokus AI & Machine
+                Learning. Terbuka untuk mahasiswa S1/D4 aktif seluruh Indonesia
+                dengan tema "AI for Social Good".
+              </p>
+              <div class="space-y-2 mb-4 text-sm border-t pt-3">
+                <p><strong>Penyelenggara:</strong> Ditjen Diktiristek</p>
+                <p><strong>Deadline:</strong> 15 Juni 2026</p>
+              </div>
+              <a
+                href="#"
+                class="w-full py-2 bg-blue-600 text-white rounded font-semibold text-center hover:bg-blue-700 transition block"
+                >Lihat Detail</a
+              >
+            </article>
+
+            <article
+              class="info-card bg-white rounded-lg shadow hover:shadow-lg transition p-6 border-l-4 border-purple-500"
+              data-category="seminar"
+            >
+              <div class="flex justify-between items-start mb-3">
+                <span
+                  class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold"
+                  >Seminar</span
+                >
+                <span
+                  class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold"
+                  >Gratis</span
+                >
+              </div>
+              <h3 class="text-xl font-bold mb-2">
+                Webinar: Generative AI & Future of Work 2026
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Bersama praktisi dari Google DeepMind dan startup AI Indonesia.
+                Pelajari implementasi AI di industri 4.0 dan peluang karir di
+                era AI.
+              </p>
+              <div class="space-y-2 mb-4 text-sm border-t pt-3">
+                <p><strong>Penyelenggara:</strong> Google × AI Indonesia</p>
+                <p><strong>Tanggal:</strong> 20 Juli 2026 · Online</p>
+              </div>
+              <a
+                href="#"
+                class="w-full py-2 bg-purple-600 text-white rounded font-semibold text-center hover:bg-purple-700 transition block"
+                >Lihat Detail</a
+              >
+            </article>
+
+            <article
+              class="info-card bg-white rounded-lg shadow hover:shadow-lg transition p-6 border-l-4 border-orange-500"
+              data-category="magang"
+            >
+              <div class="flex justify-between items-start mb-3">
+                <span
+                  class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm font-semibold"
+                  >Magang</span
+                >
+                <span
+                  class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm font-semibold"
+                  >25 hari</span
+                >
+              </div>
+              <h3 class="text-xl font-bold mb-2">Magang AI/ML Engineer</h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Program magang 6 bulan di divisi AI/ML dengan proyek real-world.
+                Kesempatan kerja full-time dan development program intensif.
+              </p>
+              <div class="space-y-2 mb-4 text-sm border-t pt-3">
+                <p><strong>Perusahaan:</strong> Tech Giant Indonesia</p>
+                <p>
+                  <strong>Deadline:</strong> 30 Agustus 2026 · Remote/Hybrid
+                </p>
+              </div>
+              <a
+                href="#"
+                class="w-full py-2 bg-orange-600 text-white rounded font-semibold text-center hover:bg-orange-700 transition block"
+                >Lihat Detail</a
+              >
+            </article>
+
+            <article
+              class="info-card bg-white rounded-lg shadow hover:shadow-lg transition p-6 border-l-4 border-green-500"
+              data-category="beasiswa"
+            >
+              <div class="flex justify-between items-start mb-3">
+                <span
+                  class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold"
+                  >Beasiswa</span
+                >
+                <span
+                  class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm font-semibold"
+                  >S2/S3</span
+                >
+              </div>
+              <h3 class="text-xl font-bold mb-2">
+                Beasiswa LPDP 2026 Jalur Prestasi
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Beasiswa unggulan pemerintah untuk studi S2/S3 di universitas
+                top dunia. Fokus pada bidang strategis nasional: AI, Renewable
+                Energy, dan Biotechnology.
+              </p>
+              <div class="space-y-2 mb-4 text-sm border-t pt-3">
+                <p><strong>Penyelenggara:</strong> Kemenkeu RI</p>
+                <p><strong>Deadline:</strong> 31 Juli 2026</p>
+              </div>
+              <a
+                href="#"
+                class="w-full py-2 bg-green-600 text-white rounded font-semibold text-center hover:bg-green-700 transition block"
+                >Lihat Detail</a
+              >
+            </article>
+
+            <article
+              class="info-card bg-white rounded-lg shadow hover:shadow-lg transition p-6 border-l-4 border-blue-500"
+              data-category="lomba"
+            >
+              <div class="flex justify-between items-start mb-3">
+                <span
+                  class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold"
+                  >Lomba</span
+                >
+                <span
+                  class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-semibold"
+                  >Rp 50jt</span
+                >
+              </div>
+              <h3 class="text-xl font-bold mb-2">
+                Indonesia XR Design Challenge 2026
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Kompetisi desain AR/VR untuk pendidikan dan kesehatan. Total
+                hadiah Rp 75 juta plus internship di perusahaan teknologi
+                terkemuka.
+              </p>
+              <div class="space-y-2 mb-4 text-sm border-t pt-3">
+                <p><strong>Penyelenggara:</strong> Kemenkominfo x Meta</p>
+                <p><strong>Deadline:</strong> 20 September 2026</p>
+              </div>
+              <a
+                href="#"
+                class="w-full py-2 bg-blue-600 text-white rounded font-semibold text-center hover:bg-blue-700 transition block"
+                >Lihat Detail</a
+              >
+            </article>
+
+            <article
+              class="info-card bg-white rounded-lg shadow hover:shadow-lg transition p-6 border-l-4 border-purple-500"
+              data-category="seminar"
+            >
+              <div class="flex justify-between items-start mb-3">
+                <span
+                  class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold"
+                  >Seminar</span
+                >
+                <span
+                  class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold"
+                  >Gratis</span
+                >
+              </div>
+              <h3 class="text-xl font-bold mb-2">
+                Tech Summit: Web3 & Blockchain Entrepreneurship
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Panel discussion dengan founder Web3 startup Indonesia dan
+                investor crypto. Pelajari tren blockchain, NFT, dan DeFi di
+                Indonesia 2026.
+              </p>
+              <div class="space-y-2 mb-4 text-sm border-t pt-3">
+                <p>
+                  <strong>Penyelenggara:</strong> Blockchain Indonesia x ITB
+                </p>
+                <p><strong>Tanggal:</strong> 15 Oktober 2026 · Jakarta</p>
+              </div>
+              <a
+                href="#"
+                class="w-full py-2 bg-purple-600 text-white rounded font-semibold text-center hover:bg-purple-700 transition block"
+                >Lihat Detail</a
+              >
+            </article>
+          </div>
+
+          <p id="empty-state" class="text-center text-gray-600 hidden">
+            Belum ada informasi di kategori ini. Silakan cek kembali nanti.
+          </p>
+        </div>
+      </section>
+
+      <section id="testimoni" class="py-20 px-4 bg-gray-100">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+            <p class="text-blue-600 font-semibold mb-2">Kata Mereka</p>
+            <h2 class="text-4xl font-bold mb-4">Dipercaya Ribuan Mahasiswa</h2>
+            <p class="text-gray-600">
+              Bergabung bersama mahasiswa aktif dari berbagai universitas di
+              seluruh Indonesia.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8">
+            <blockquote class="bg-white p-8 rounded-lg shadow">
+              <p class="text-gray-700 mb-4 italic">
+                "Dengan InfoMahasiswa, saya berhasil mendapatkan beasiswa LPDP
+                2026 untuk studi S2 AI di luar negeri. Notifikasi real-time-nya
+                sangat membantu!"
+              </p>
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold"
+                >
+                  AR
+                </div>
+                <div>
+                  <p class="font-bold">Aulia Rahma</p>
+                  <p class="text-gray-600 text-sm">Universitas Gadjah Mada</p>
+                </div>
+              </div>
+            </blockquote>
+
+            <blockquote class="bg-white p-8 rounded-lg shadow">
+              <p class="text-gray-700 mb-4 italic">
+                "Dapat magang di perusahaan tech raksasa berkat info dari
+                platform ini. Fitur filter AI-nya membantu saya menemukan posisi
+                yang cocok dengan skill saya."
+              </p>
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold"
+                >
+                  BR
+                </div>
+                <div>
+                  <p class="font-bold">Bagas Ramadhan</p>
+                  <p class="text-gray-600 text-sm">
+                    Institut Teknologi Bandung
+                  </p>
+                </div>
+              </div>
+            </blockquote>
+
+            <blockquote class="bg-white p-8 rounded-lg shadow">
+              <p class="text-gray-700 mb-4 italic">
+                "Menang juara 1 di kompetisi XR Design Challenge 2026 berkat
+                notifikasi dari InfoMahasiswa. Sekarang saya magang di Meta
+                Indonesia!"
+              </p>
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center font-bold"
+                >
+                  CS
+                </div>
+                <div>
+                  <p class="font-bold">Cahya Sari</p>
+                  <p class="text-gray-600 text-sm">Universitas Indonesia</p>
+                </div>
+              </div>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="daftar"
+        class="py-20 px-4 bg-gradient-to-r from-blue-600 to-blue-800 text-white"
+      >
+        <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+          <div>
+            <p class="text-blue-200 text-sm font-semibold mb-2">
+              Bergabung Sekarang
+            </p>
+            <h2 class="text-4xl font-bold mb-6">
+              Jangan Lewatkan Kesempatan Lagi
+            </h2>
+            <p class="mb-8 text-blue-100">
+              Daftar gratis, aktifkan reminder, dan biarkan InfoMahasiswa
+              memastikan kamu selalu siap menghadapi setiap peluang.
+            </p>
+            <ul class="space-y-3">
+              <li class="flex gap-2">
+                <span>✓</span>
+                <span>Akses semua kategori informasi</span>
+              </li>
+              <li class="flex gap-2">
+                <span>✓</span>
+                <span>Reminder email H-7 dan H-1 deadline</span>
+              </li>
+              <li class="flex gap-2">
+                <span>✓</span>
+                <span>Filter dan pencarian tanpa batas</span>
+              </li>
+              <li class="flex gap-2">
+                <span>✓</span>
+                <span>Gratis selamanya, tanpa kartu kredit</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-lg p-8 text-gray-900">
+            <h3 class="text-2xl font-bold mb-6">Buat Akun Gratis</h3>
+            <form id="reg-form" class="space-y-4">
+              <div>
+                <label for="nama" class="block text-sm font-semibold mb-2"
+                  >Nama Lengkap *</label
+                >
+                <input
+                  type="text"
+                  id="nama"
+                  name="nama"
+                  placeholder="Nama Mahasiswa"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
+                />
+                <span
+                  id="nama-error"
+                  class="text-red-600 text-sm block mt-1"
+                ></span>
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-semibold mb-2"
+                  >Email *</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Email Aktif"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
+                />
+                <span
+                  id="email-error"
+                  class="text-red-600 text-sm block mt-1"
+                ></span>
+              </div>
+
+              <div>
+                <label
+                  for="universitas"
+                  class="block text-sm font-semibold mb-2"
+                  >Asal Universitas</label
+                >
+                <input
+                  type="text"
+                  id="universitas"
+                  name="universitas"
+                  placeholder="Nama Universitas"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
+                />
+              </div>
+
+              <div>
+                <label for="minat" class="block text-sm font-semibold mb-2"
+                  >Kategori Minat</label
+                >
+                <select
+                  id="minat"
+                  name="minat"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
+                >
+                  <option value="">— Pilih kategori —</option>
+                  <option value="lomba">Lomba</option>
+                  <option value="seminar">Seminar</option>
+                  <option value="magang">Magang</option>
+                  <option value="beasiswa">Beasiswa</option>
+                  <option value="semua">Semua Kategori</option>
+                </select>
+              </div>
+
+              <div class="flex gap-2">
+                <input
+                  type="checkbox"
+                  id="setuju"
+                  name="setuju"
+                  required
+                  class="mt-1"
+                />
+                <label for="setuju" class="text-sm"
+                  >Saya menyetujui
+                  <a href="#" class="underline">Kebijakan Privasi</a> dan
+                  <a href="#" class="underline">Syarat Penggunaan</a></label
+                >
+              </div>
+              <span id="setuju-error" class="text-red-600 text-sm block"></span>
+
+              <button
+                type="submit"
+                class="w-full py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition"
+              >
+                Daftar Sekarang
+              </button>
+            </form>
+            <div id="form-success" class="text-center hidden">
+              <p class="text-lg font-bold mb-2">✓ Pendaftaran Berhasil!</p>
+              <p class="text-sm">
+                Cek inbox email kamu untuk konfirmasi dan mulai terima informasi
+                terbaru.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-300 py-12 px-4">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <p class="text-2xl font-bold text-white mb-2">
+            Info<span class="text-blue-400">Mahasiswa</span>
+          </p>
+          <p class="text-sm mb-2">Pusat informasi mahasiswa.</p>
+          <p class="text-xs">© 2026 InfoMahasiswa.</p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white mb-4">Kategori</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="#kategori" class="hover:text-blue-400 transition"
+                >Lomba</a
+              >
+            </li>
+            <li>
+              <a href="#kategori" class="hover:text-blue-400 transition"
+                >Seminar</a
+              >
+            </li>
+            <li>
+              <a href="#kategori" class="hover:text-blue-400 transition"
+                >Magang</a
+              >
+            </li>
+            <li>
+              <a href="#kategori" class="hover:text-blue-400 transition"
+                >Beasiswa</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white mb-4">Platform</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="#daftar" class="hover:text-blue-400 transition"
+                >Daftar Gratis</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-blue-400 transition"
+                >Tentang Kami</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-blue-400 transition"
+                >Kirim Informasi</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white mb-4">Legal</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="#" class="hover:text-blue-400 transition"
+                >Kebijakan Privasi</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-blue-400 transition"
+                >Syarat Penggunaan</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-blue-400 transition">Kontak</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
